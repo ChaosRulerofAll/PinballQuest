@@ -1,0 +1,219 @@
+[gd_scene format=3 uid="uid://cya7onurwqkaw"]
+
+[ext_resource type="Script" uid="uid://dc3to017mohge" path="res://Scripts/2DScripts/GameMaster.gd" id="1_m4ks4"]
+[ext_resource type="PackedScene" uid="uid://b3140qak7j1rb" path="res://Scenes/Old Scenes/FlipperV2.tscn" id="2_cbujj"]
+[ext_resource type="PackedScene" uid="uid://ba1q66fuc5ybu" path="res://Scenes/Old Scenes/bumper_round.tscn" id="3_p0ro3"]
+[ext_resource type="PackedScene" uid="uid://p04uwtmyfl4v" path="res://Scenes/Old Scenes/death_barrier.tscn" id="4_y1dn5"]
+[ext_resource type="PackedScene" uid="uid://lwsifk7b7sdn" path="res://Scenes/Old Scenes/one_way_wall.tscn" id="5_tfw0j"]
+[ext_resource type="PackedScene" uid="uid://cxjjrrvkt1ewb" path="res://Scenes/the_ball.tscn" id="5_y1dn5"]
+[ext_resource type="Script" uid="uid://cxl1bd4xqusc7" path="res://Scripts/2DScripts/sentinals.gd" id="7_3r7r2"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_o4gdy"]
+size = Vector2(600, 800)
+orientation = 2
+
+[sub_resource type="QuadMesh" id="QuadMesh_66qw2"]
+size = Vector2(50, 1100)
+center_offset = Vector3(-300, 0, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o4gdy"]
+size = Vector2(50, 1100)
+
+[sub_resource type="QuadMesh" id="QuadMesh_cbujj"]
+size = Vector2(175, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m4ks4"]
+size = Vector2(175, 50)
+
+[sub_resource type="QuadMesh" id="QuadMesh_p0ro3"]
+size = Vector2(50, 1000)
+center_offset = Vector3(300, 0, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cbujj"]
+size = Vector2(50, 1000)
+
+[sub_resource type="QuadMesh" id="QuadMesh_y1dn5"]
+size = Vector2(175, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p0ro3"]
+size = Vector2(175, 50)
+
+[sub_resource type="QuadMesh" id="QuadMesh_tfw0j"]
+size = Vector2(700, 50)
+center_offset = Vector3(25, -300, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_66qw2"]
+size = Vector2(700, 50)
+
+[sub_resource type="QuadMesh" id="QuadMesh_o4gdy"]
+size = Vector2(50, 1250)
+center_offset = Vector3(400, 0, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y1dn5"]
+size = Vector2(50, 1250)
+
+[sub_resource type="QuadMesh" id="QuadMesh_m4ks4"]
+size = Vector2(150, 25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tfw0j"]
+size = Vector2(150, 25)
+
+[sub_resource type="QuadMesh" id="QuadMesh_3yrva"]
+size = Vector2(100, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7galg"]
+size = Vector2(100, 50)
+
+[node name="GameMaster" type="Node2D" unique_id=309641040]
+script = ExtResource("1_m4ks4")
+
+[node name="Board Background" type="StaticBody2D" parent="." unique_id=588572445]
+modulate = Color(0.120767, 0.252237, 0.295166, 1)
+scale = Vector2(2, 2)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Board Background" unique_id=979700819]
+mesh = SubResource("PlaneMesh_o4gdy")
+
+[node name="4th wall stuff" type="Node2D" parent="." unique_id=49584746]
+
+[node name="Camera2D" type="Camera2D" parent="4th wall stuff" unique_id=528392501]
+zoom = Vector2(0.5, 0.5)
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="4th wall stuff" unique_id=1205058249]
+
+[node name="The Board" type="Node2D" parent="." unique_id=1112713077]
+
+[node name="Left Wall" type="StaticBody2D" parent="The Board" unique_id=33186277]
+position = Vector2(0, 300)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="The Board/Left Wall" unique_id=877246668]
+position = Vector2(0, -375)
+mesh = SubResource("QuadMesh_66qw2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="The Board/Left Wall" unique_id=249336337]
+position = Vector2(-300, -375)
+shape = SubResource("RectangleShape2D_o4gdy")
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="The Board/Left Wall" unique_id=1196439130]
+position = Vector2(-233, 199.99998)
+rotation = 0.436332
+mesh = SubResource("QuadMesh_cbujj")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="The Board/Left Wall" unique_id=781526498]
+position = Vector2(-232.99998, 199.99998)
+rotation = 0.436332
+shape = SubResource("RectangleShape2D_m4ks4")
+
+[node name="Right Wall" type="StaticBody2D" parent="The Board" unique_id=1216021354]
+position = Vector2(0, 300)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="The Board/Right Wall" unique_id=728300382]
+position = Vector2(0, -175)
+mesh = SubResource("QuadMesh_p0ro3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="The Board/Right Wall" unique_id=307507492]
+position = Vector2(300, -175)
+shape = SubResource("RectangleShape2D_cbujj")
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="The Board/Right Wall" unique_id=1614912135]
+position = Vector2(232.8674, 199.63676)
+rotation = -0.436332
+mesh = SubResource("QuadMesh_y1dn5")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="The Board/Right Wall" unique_id=1718858165]
+position = Vector2(232.8674, 199.6368)
+rotation = -0.436332
+shape = SubResource("RectangleShape2D_p0ro3")
+
+[node name="Roof" type="StaticBody2D" parent="The Board" unique_id=1802710490]
+position = Vector2(0, -300)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="The Board/Roof" unique_id=773315957]
+mesh = SubResource("QuadMesh_tfw0j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="The Board/Roof" unique_id=492935521]
+position = Vector2(25, -300)
+shape = SubResource("RectangleShape2D_66qw2")
+
+[node name="Tunnel" type="StaticBody2D" parent="The Board" unique_id=1383436959]
+position = Vector2(0, 300)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="The Board/Tunnel" unique_id=2099081240]
+position = Vector2(0, -300)
+mesh = SubResource("QuadMesh_o4gdy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="The Board/Tunnel" unique_id=734377317]
+position = Vector2(400, -300)
+shape = SubResource("RectangleShape2D_y1dn5")
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="The Board/Tunnel" unique_id=840177334]
+position = Vector2(350, 335.34)
+mesh = SubResource("QuadMesh_m4ks4")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="The Board/Tunnel" unique_id=1854879379]
+position = Vector2(350, 335.34)
+shape = SubResource("RectangleShape2D_tfw0j")
+
+[node name="MeshInstance2D3" type="MeshInstance2D" parent="The Board/Tunnel" unique_id=2016093068]
+position = Vector2(365, -865)
+rotation = 0.785398
+mesh = SubResource("QuadMesh_3yrva")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="The Board/Tunnel" unique_id=1136231120]
+position = Vector2(365, -865)
+rotation = 0.785398
+shape = SubResource("RectangleShape2D_7galg")
+
+[node name="FlipperL" parent="The Board" unique_id=1970994708 instance=ExtResource("2_cbujj")]
+position = Vector2(-130, 546)
+IsLeft = true
+DefaultAngle = -35.0
+FlipAngle = 50.0
+FlipSpeed = 20.0
+
+[node name="FlipperR" parent="The Board" unique_id=1298221612 instance=ExtResource("2_cbujj")]
+position = Vector2(130, 546)
+DefaultAngle = 35.0
+FlipAngle = 50.0
+FlipSpeed = 20.0
+
+[node name="Bumpers" type="Node2D" parent="The Board" unique_id=1539385920]
+
+[node name="BumperRound" parent="The Board/Bumpers" unique_id=42903437 instance=ExtResource("3_p0ro3")]
+position = Vector2(150, 0)
+
+[node name="BumperRound2" parent="The Board/Bumpers" unique_id=595513943 instance=ExtResource("3_p0ro3")]
+position = Vector2(-150, 0)
+
+[node name="BumperRound3" parent="The Board/Bumpers" unique_id=656478872 instance=ExtResource("3_p0ro3")]
+position = Vector2(0, -240)
+
+[node name="BumperRound4" parent="The Board/Bumpers" unique_id=760098967 instance=ExtResource("3_p0ro3")]
+position = Vector2(150, -300)
+
+[node name="BumperRound5" parent="The Board/Bumpers" unique_id=1750069063 instance=ExtResource("3_p0ro3")]
+position = Vector2(-150, -300)
+
+[node name="Ball Spawn Point" type="Node2D" parent="The Board" unique_id=2060724842]
+position = Vector2(350, 590)
+
+[node name="Death Barrier" parent="The Board" unique_id=2112900675 instance=ExtResource("4_y1dn5")]
+position = Vector2(0, 750)
+
+[node name="One-Way Wall" parent="The Board" unique_id=1323290326 instance=ExtResource("5_tfw0j")]
+position = Vector2(345.5, -410)
+rotation = -0.7853982
+
+[node name="Ball" parent="." unique_id=427314327 node_paths=PackedStringArray("Start") instance=ExtResource("5_y1dn5")]
+position = Vector2(350, 590)
+continuous_cd = 0
+Start = NodePath("../The Board/Ball Spawn Point")
+
+[node name="Sentinals" type="Node2D" parent="." unique_id=445442617]
+script = ExtResource("7_3r7r2")
+
+[node name="UpperRight" type="Node2D" parent="Sentinals" unique_id=43734534]
+position = Vector2(425, -625)
+
+[node name="LowerLeft" type="Node2D" parent="Sentinals" unique_id=1265733282]
+position = Vector2(-325, 800)

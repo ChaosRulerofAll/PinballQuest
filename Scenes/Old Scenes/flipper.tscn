@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bnmr2k7wgdwlt"]
+
+[ext_resource type="Script" uid="uid://b0phnr5d2v8ji" path="res://Scripts/2DScripts/flipper.gd" id="1_8a8ck"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_31xjx"]
+size = Vector3(50, 100, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_8a8ck"]
+radius = 25.0
+height = 50.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3bgts"]
+radius = 25.0
+
+[node name="Flipper" type="StaticBody2D" unique_id=61472568]
+script = ExtResource("1_8a8ck")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1626930368]
+position = Vector2(0, 50)
+mesh = SubResource("PrismMesh_31xjx")
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=1827592359]
+position = Vector2(0, 50)
+polygon = PackedVector2Array(0, 50, 25, -50, -25, -50)
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="." unique_id=1482232920]
+mesh = SubResource("SphereMesh_8a8ck")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1512564086]
+shape = SubResource("CircleShape2D_3bgts")

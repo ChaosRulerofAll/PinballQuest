@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://lwsifk7b7sdn"]
+
+[ext_resource type="Script" uid="uid://br7o1y136yvna" path="res://Scripts/2DScripts/one_way_wall.gd" id="1_oviof"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x0gf2"]
+size = Vector2(150, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oviof"]
+size = Vector2(150, 50)
+
+[node name="One-Way Wall" type="Area2D" unique_id=1323290326]
+script = ExtResource("1_oviof")
+
+[node name="DetectorShape" type="CollisionShape2D" parent="." unique_id=360812547]
+shape = SubResource("RectangleShape2D_x0gf2")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=547146037]
+
+[node name="BarrierShape" type="CollisionShape2D" parent="StaticBody2D" unique_id=1547252429]
+shape = SubResource("RectangleShape2D_oviof")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

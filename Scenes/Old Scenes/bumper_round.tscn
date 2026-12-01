@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://ba1q66fuc5ybu"]
+
+[ext_resource type="Script" uid="uid://dre0qofuky3hw" path="res://Scripts/2DScripts/bumper_round.gd" id="1_yoaf8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yoaf8"]
+albedo_color = Color(1, 0.30588236, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_gokei"]
+material = SubResource("StandardMaterial3D_yoaf8")
+radius = 33.0
+height = 66.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hd610"]
+radius = 33.0
+
+[node name="BumperRound" type="RigidBody2D" unique_id=42903437]
+mass = 1000.0
+gravity_scale = 0.0
+freeze = true
+freeze_mode = 1
+contact_monitor = true
+max_contacts_reported = 10
+script = ExtResource("1_yoaf8")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=111189252]
+mesh = SubResource("SphereMesh_gokei")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=127746130]
+shape = SubResource("CircleShape2D_hd610")
+
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

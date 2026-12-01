@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cxjjrrvkt1ewb"]
+
+[ext_resource type="Script" uid="uid://bcc1ptmpxijh4" path="res://Scripts/2DScripts/the_ball.gd" id="1_06oye"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_66qw2"]
+friction = 0.1
+bounce = 0.75
+
+[sub_resource type="SphereMesh" id="SphereMesh_o4gdy"]
+radius = 22.0
+height = 44.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cbujj"]
+radius = 22.0
+
+[node name="The Ball" type="RigidBody2D" unique_id=427314327 groups=["Ball"]]
+physics_material_override = SubResource("PhysicsMaterial_66qw2")
+continuous_cd = 1
+script = ExtResource("1_06oye")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=661758609]
+mesh = SubResource("SphereMesh_o4gdy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1141961593]
+shape = SubResource("CircleShape2D_cbujj")

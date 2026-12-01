@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://brjr2u6nfoemt"]
+
+[ext_resource type="Script" uid="uid://cy5kwp5bj2ap0" path="res://Scripts/DeathBarrier3D.gd" id="1_nloho"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xq6gu"]
+size = Vector3(120, 10, 120)
+
+[node name="DeathBarrier3D" type="Area3D" unique_id=1652672896]
+script = ExtResource("1_nloho")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1723715755]
+shape = SubResource("BoxShape3D_xq6gu")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

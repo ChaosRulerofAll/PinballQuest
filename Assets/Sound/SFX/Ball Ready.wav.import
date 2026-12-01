@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://qqjchw57e33v"
+path="res://.godot/imported/Ball Ready.wav-91cbf5a2ef7cc64dc53a360a2476b4dd.sample"
+
+[deps]
+
+source_file="res://Assets/Sound/SFX/Ball Ready.wav"
+dest_files=["res://.godot/imported/Ball Ready.wav-91cbf5a2ef7cc64dc53a360a2476b4dd.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

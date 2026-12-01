@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://wixt5swspqc1"]
+
+[ext_resource type="Script" uid="uid://dtgjauoolwpfl" path="res://Scripts/slappers.gd" id="1_0ga6f"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_81p3t"]
+points = PackedVector3Array(0, 0, 0, 6, 0, 0, 6, 3, 0, 0, 3, 0, 3, 0, 1.5, 3, 3, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0ga6f"]
+albedo_color = Color(0.8117647, 0.74509805, 0.08627451, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_0ga6f"]
+material = SubResource("StandardMaterial3D_0ga6f")
+size = Vector3(6, 1.5, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_81p3t"]
+size = Vector3(5.5, 3, 0.5)
+
+[node name="Slappers" type="RigidBody3D" unique_id=1686219543]
+freeze = true
+freeze_mode = 1
+contact_monitor = true
+max_contacts_reported = 1000
+script = ExtResource("1_0ga6f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=932696891]
+shape = SubResource("ConvexPolygonShape3D_81p3t")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1871181734]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 3, 1.5, 0.75)
+mesh = SubResource("PrismMesh_0ga6f")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1991460471]
+transform = Transform3D(-0.99999994, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -0.99999994, 2.034088, 0.50355464, -0.05485058)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=879448744]
+transform = Transform3D(0.9999999, 0, -7.1054274e-15, 0, 1, 0, 7.1054274e-15, 0, 0.9999999, -0.96366096, 0.96077627, 0.1674341)
+shape = SubResource("BoxShape3D_81p3t")
+
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

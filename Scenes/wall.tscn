@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bwcja13jsdldo"]
+
+[ext_resource type="Material" uid="uid://ccssfqammx7xf" path="res://Assets/Materials/Grey Plastic Material.tres" id="1_d155t"]
+[ext_resource type="Material" uid="uid://c340bo8ckypg2" path="res://Assets/Materials/NewBlue.tres" id="1_yjehn"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_b57mv"]
+material = ExtResource("1_d155t")
+size = Vector3(30, 6, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d155t"]
+size = Vector3(30, 6, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d155t"]
+material = ExtResource("1_d155t")
+size = Vector3(28, 6, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yjehn"]
+size = Vector3(28, 6, 1.5)
+
+[node name="Wall" type="StaticBody3D" unique_id=1434465741]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1164995931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+material_override = ExtResource("1_yjehn")
+mesh = SubResource("BoxMesh_b57mv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=427301778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+shape = SubResource("BoxShape3D_d155t")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1174542294]
+transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, 19.074648, 3, -12.664914)
+material_override = ExtResource("1_yjehn")
+mesh = SubResource("BoxMesh_d155t")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=902035016]
+transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, 19.074648, 3, -12.664914)
+shape = SubResource("BoxShape3D_yjehn")

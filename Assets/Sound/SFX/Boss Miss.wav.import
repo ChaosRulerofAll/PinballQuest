@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://e382wmqnjufx"
+path="res://.godot/imported/Boss Miss.wav-f6353a33743be2b73b85407df456379b.sample"
+
+[deps]
+
+source_file="res://Assets/Sound/SFX/Boss Miss.wav"
+dest_files=["res://.godot/imported/Boss Miss.wav-f6353a33743be2b73b85407df456379b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

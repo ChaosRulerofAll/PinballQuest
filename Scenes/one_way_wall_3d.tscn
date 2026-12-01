@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c46252t0mm7w4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2po87"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ifssh"]
+
+[node name="OneWayWall3D" type="Area3D" unique_id=775552763]
+
+[node name="DetectorShape" type="CollisionShape3D" parent="." unique_id=361916177]
+shape = SubResource("BoxShape3D_2po87")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1176880203]
+
+[node name="BarrierShape" type="CollisionShape3D" parent="StaticBody3D" unique_id=1564959246]
+shape = SubResource("BoxShape3D_ifssh")

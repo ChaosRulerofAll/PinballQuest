@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://b3140qak7j1rb"]
+
+[ext_resource type="Script" uid="uid://baoyh0dny0iw5" path="res://Scripts/2DScripts/FlipperV2.gd" id="1_s1vm6"]
+[ext_resource type="Texture2D" uid="uid://cowx67f01ndi0" path="res://Assets/Old Assets/Left Flipper.png" id="2_qvtdr"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_31xjx"]
+size = Vector3(50, 100, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_8a8ck"]
+radius = 25.0
+height = 50.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3bgts"]
+radius = 25.0
+
+[node name="Flipper" type="RigidBody2D" unique_id=1970994708]
+mass = 1000.0
+gravity_scale = 0.0
+freeze = true
+freeze_mode = 1
+script = ExtResource("1_s1vm6")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1626930368]
+position = Vector2(0, 50)
+mesh = SubResource("PrismMesh_31xjx")
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=1827592359]
+position = Vector2(0, 50)
+polygon = PackedVector2Array(3, 55, 25, -50, -25, -50, -3, 55)
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="." unique_id=1482232920]
+mesh = SubResource("SphereMesh_8a8ck")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1512564086]
+shape = SubResource("CircleShape2D_3bgts")
+
+[node name="LeftFlipper" type="Sprite2D" parent="." unique_id=351819163]
+position = Vector2(0, 45)
+rotation = 3.1415927
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_qvtdr")
